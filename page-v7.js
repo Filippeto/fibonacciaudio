@@ -75,14 +75,24 @@
           const section = element.closest('.features, .detail-grid, .lifestyle-gallery') || element.closest('section');
           const now = performance.now();
           const mobile = smallScreen.matches;
-          const scheduled = Math.min(Math.max(now, nextEntrance.get(section) || now), now + (mobile ? 500 : 750));
-          nextEntrance.set(section, scheduled + (mobile ? 100 : 150));
-          const animation = element.animate([
-            { opacity: 0, translate: `0 ${mobile ? 7 : (isImage ? 14 : 10)}px` },
-            { opacity: 1, translate: '0 0' }
-          ], { duration: mobile ? 900 : 1200, delay: scheduled - now, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' });
-          entrances.add(animation);
-          animation.finished.then(() => entrances.delete(animation)).catch(() => entrances.delete(animation));
+          const scheduled = Math.min(Math.max(now, nextEntrance.get(section) || now), now + (mobile ? 120 : 240));
+          nextEntrance.set(section, scheduled + (mobile ? 45 : 70));
+          const lines = element.querySelectorAll(':scope > .title-line');
+          const targets = lines.length ? lines : [element];
+          targets.forEach((target, index) => {
+            const frames = lines.length
+              ? [{ opacity: 0, transform: 'translateY(.35em)', clipPath: 'inset(-8% -3% 75%)' },
+                 { opacity: 1, transform: 'translateY(0)', clipPath: 'inset(-8% -3% -12%)' }]
+              : [{ opacity: 0, translate: `0 ${isImage ? 10 : 6}px` }, { opacity: 1, translate: '0 0' }];
+            const animation = target.animate(frames, {
+              duration: mobile ? 520 : 720,
+              delay: scheduled - now + index * 75,
+              easing: 'cubic-bezier(.2,.75,.25,1)',
+              fill: 'backwards'
+            });
+            entrances.add(animation);
+            animation.finished.then(() => entrances.delete(animation), () => entrances.delete(animation));
+          });
         };
         if (image && !image.complete) image.addEventListener('load', playEntrance, { once: true });
         else playEntrance();
