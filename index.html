@@ -11,10 +11,10 @@
   <link rel="apple-touch-icon" href="./favicon-180.png">
   <link rel="preload" href="./assets/fonts/graphik-light.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="./assets/images/hero-banner.webp" as="image" imagesrcset="./assets/images/hero-banner-640.webp 640w, ./assets/images/hero-banner-1024.webp 1024w, ./assets/images/hero-banner.webp 1686w" imagesizes="(max-width: 600px) calc(100vw - 28px), (min-width: 1680px) 1580px, 94vw" fetchpriority="high">
-  <link rel="stylesheet" href="./styles-v7.css">
+  <link rel="stylesheet" href="./styles-v7.css?v=8">
   <script src="./rotation-video.js?v=2" defer></script>
-  <script src="./config.js" defer></script>
-  <script src="./page-v7.js" defer></script>
+  <script src="./config.js?v=8" defer></script>
+  <script src="./page-v7.js?v=8" defer></script>
   <style>
     #rotation-stage { mix-blend-mode: multiply }
     #rotation-image[hidden] { display: none }
@@ -79,7 +79,14 @@
         <div class="photo-frame"><img src="./assets/images/product-1.webp" width="960" height="960" alt="Full-range driver with a copper-colored center" loading="lazy" srcset="./assets/images/product-1-480.webp 480w, ./assets/images/product-1-800.webp 800w, ./assets/images/product-1.webp 1872w" sizes="(max-width: 600px) 44vw, 23vw" decoding="async"></div>
       </div>
       <div class="design-copy">
-        <div class="product-wordmark"><span class="orbits" aria-hidden="true"></span>FIBONACCI One</div>
+        <div class="product-wordmark">
+          <svg class="orbits" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="49"/>
+            <circle cx="50" cy="50" r="49"/>
+            <circle cx="50" cy="50" r="49"/>
+          </svg>
+          <span class="title-line">FIBONACCI One</span>
+        </div>
         <h2 id="design-title"><span class="title-line"><em>Retro-futurist audio for</em></span> <span class="title-line">design-conscious spaces.</span></h2>
         <p class="indented">The Fibonacci One combines a bold spherical silhouette with a functional acoustic design, creating a compact speaker that feels more like an object than a standard audio component. Inspired by the expressive language of premium audio design, it brings character to computer setups, studios, shelves and creative workspaces.</p>
       </div>
@@ -131,7 +138,15 @@
     </section>
 
     <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
-      <div class="contact-heading"><span class="orbits" aria-hidden="true"></span><h2 id="contact-title"><span class="title-line"><em>Interested in</em></span> <span class="title-line">owning one?</span></h2></div>
+      <div class="contact-heading">
+        <svg class="orbits" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <circle cx="50" cy="50" r="49"/>
+          <circle cx="50" cy="50" r="49"/>
+          <circle cx="50" cy="50" r="49"/>
+          <circle cx="50" cy="50" r="49"/>
+        </svg>
+        <h2 id="contact-title"><span class="title-line"><em>Interested in</em></span> <span class="title-line">owning one?</span></h2>
+      </div>
       <div class="contact-copy">
         <p><em>Each enclosure is individually 3D-printed on demand and may show subtle layer lines or small variations typical of high-quality additive manufacturing. These details are part of the process and make every piece unique.</em></p>
         <ul class="ruled-list"><li>Available in Germany</li><li>€80 per speaker</li><li>Limited small-batch production</li></ul>

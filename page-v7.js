@@ -53,7 +53,7 @@
     const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.target.classList.toggle('is-motion-visible', entry.isIntersecting));
     }, { threshold: 0 });
-    document.querySelectorAll('.overview, .design, .contact').forEach(section => sectionObserver.observe(section));
+    document.querySelectorAll('.overview, .product-wordmark, .contact-heading').forEach(section => sectionObserver.observe(section));
 
     // A bounded queue per section creates a reading sequence without long waits.
     const nextEntrance = new WeakMap();
@@ -78,15 +78,16 @@
           const scheduled = Math.min(Math.max(now, nextEntrance.get(section) || now), now + (mobile ? 120 : 240));
           nextEntrance.set(section, scheduled + (mobile ? 45 : 70));
           const lines = element.querySelectorAll(':scope > .title-line');
+          const waveTitle = element.matches('.product-wordmark, #contact-title');
           const targets = lines.length ? lines : [element];
           targets.forEach((target, index) => {
             const frames = lines.length
-              ? [{ opacity: 0, transform: 'translateY(.35em)', clipPath: 'inset(-8% -3% 75%)' },
+              ? [{ opacity: 0, transform: waveTitle ? 'translateY(.8em)' : 'translateY(.35em)', clipPath: 'inset(-8% -3% 75%)' },
                  { opacity: 1, transform: 'translateY(0)', clipPath: 'inset(-8% -3% -12%)' }]
               : [{ opacity: 0, translate: `0 ${isImage ? 10 : 6}px` }, { opacity: 1, translate: '0 0' }];
             const animation = target.animate(frames, {
-              duration: mobile ? 520 : 720,
-              delay: scheduled - now + index * 75,
+              duration: waveTitle ? 900 : (mobile ? 520 : 720),
+              delay: scheduled - now + index * (waveTitle ? 145 : 75),
               easing: 'cubic-bezier(.2,.75,.25,1)',
               fill: 'backwards'
             });
