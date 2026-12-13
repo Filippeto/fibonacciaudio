@@ -32,7 +32,7 @@
     if (index === photo) return;
     photo = index;
     picture.removeAttribute('srcset');
-    picture.src = './assets/rotation/0' + (index + 1) + '.webp';
+    picture.src = './assets/rotation/base/0' + (index + 1) + '.webp';
     picture.alt = 'Fibonacci One, view ' + (index + 1) + ' of 8';
   }
 
@@ -151,7 +151,7 @@
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => stage.addEventListener(type, end));
   sync();
   function loadVideo() {
-    video.src = './assets/rotation/one-360.mp4';
+    video.src = './assets/rotation/one-360-v2.mp4';
   }
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
